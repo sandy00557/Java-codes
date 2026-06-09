@@ -1,0 +1,249 @@
+One-Liner for Interviews
+
+When you see:
+for(...)
+{
+   for(...)
+   {
+   }
+}
+
+Immediately think:
+
+Can I use:
+
+✓ HashMap
+✓ HashSet
+✓ Sorting
+✓ Two Pointers
+✓ Binary Search
+
+
+
+How would you optimize this nested loop?"
+
+You can answer:
+
+"The current complexity is O(n²). Before optimizing, I would understand the business requirement because the best optimization depends on the use case. If the loops are used for duplicate detection, I can use a HashSet and achieve O(n). If they are used for frequency counting, I can use a HashMap and achieve O(n). If sorting is acceptable, I can sort the data first and reduce the complexity to O(n log n). In general, I would try to replace repeated comparisons inside nested loops with an appropriate data structure such as HashMap or HashSet."
+
+
+
+The interviewer intentionally gives:
+
+for(int i = 0; i < list.size(); i++) {
+
+    for(int j = 0; j < list.size(); j++) {
+
+    }
+}
+
+and asks:
+
+"How would you optimize this?"
+
+They want to check whether you understand Time Complexity and Data Structures.
+
+Step 1: Identify Current Complexity
+for(int i = 0; i < n; i++) {
+
+    for(int j = 0; j < n; j++) {
+
+    }
+}
+
+Outer loop:
+
+Runs n times
+
+Inner loop:
+
+Runs n times for every outer loop iteration
+
+Total:
+
+n × n = n²
+
+Complexity:
+
+O(n²)
+Interview Answer
+
+You should first say:
+
+"Before optimizing, I would understand why we are using the nested loop. The optimization depends on the actual requirement."
+
+This is a senior-level answer.
+
+Scenario 1: Finding Duplicates
+
+Suppose:
+
+List<Integer> list =
+Arrays.asList(1,2,3,2,4);
+Naive Solution
+for(int i=0;i<list.size();i++){
+
+    for(int j=i+1;j<list.size();j++){
+
+        if(list.get(i).equals(list.get(j))){
+            System.out.println(list.get(i));
+        }
+    }
+}
+
+Complexity:
+
+O(n²)
+Optimized Using HashSet
+HashSet<Integer> set = new HashSet<>();
+
+for(Integer num : list){
+
+    if(!set.add(num)){
+        System.out.println(num);
+    }
+}
+
+Complexity:
+
+O(n)
+Interview Answer
+
+"If the nested loop is being used to find duplicates, I can replace it with a HashSet and reduce complexity from O(n²) to O(n)."
+
+Scenario 2: Counting Frequency
+
+Input:
+
+apple
+banana
+apple
+orange
+Nested Loop Approach
+
+Count each element by comparing with all others.
+
+Complexity:
+
+O(n²)
+Optimized Using HashMap
+HashMap<String,Integer> map =
+        new HashMap<>();
+
+for(String item : list){
+
+    map.put(item,
+            map.getOrDefault(item,0)+1);
+}
+
+Complexity:
+
+O(n)
+Interview Answer
+
+"If the nested loops are used for counting occurrences, I would use a HashMap to store frequency counts and reduce complexity to O(n)."
+
+Scenario 3: Searching
+
+Suppose:
+
+Find whether 50 exists in list
+
+Some people do:
+
+for(int i=0;i<n;i++){
+
+    for(int j=0;j<n;j++){
+
+    }
+}
+
+which is unnecessary.
+
+Use:
+
+HashSet<Integer> set =
+        new HashSet<>(list);
+
+System.out.println(set.contains(50));
+
+Complexity:
+
+O(1)
+Scenario 4: Comparing Every Pair
+
+Example:
+
+Find pair whose sum = 10
+Brute Force
+for(int i=0;i<n;i++){
+
+    for(int j=i+1;j<n;j++){
+
+        if(arr[i]+arr[j]==10){
+
+        }
+    }
+}
+
+Complexity:
+
+O(n²)
+Optimized Using HashSet
+HashSet<Integer> set =
+        new HashSet<>();
+
+for(int num : arr){
+
+    int target = 10 - num;
+
+    if(set.contains(target)){
+
+        System.out.println(
+            num + " " + target
+        );
+    }
+
+    set.add(num);
+}
+
+Complexity:
+
+O(n)
+Scenario 5: Can Sorting Help?
+
+Sometimes yes.
+
+Suppose:
+
+Find duplicates
+
+Sort first:
+
+Arrays.sort(arr);
+
+Array:
+
+1 2 2 3 4 4
+
+Then compare adjacent elements.
+
+for(int i=0;i<arr.length-1;i++){
+
+    if(arr[i]==arr[i+1]){
+
+        System.out.println(arr[i]);
+    }
+}
+
+Complexity:
+
+Sorting = O(n log n)
+
+Loop = O(n)
+
+Total = O(n log n)
+
+Better than:
+
+O(n²)
